@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ page.title }}</title>
+    <link
+      rel="stylesheet"
+      href="{{ '/assets/css/style.css' | relative_url }}"
+    />
+  </head>
+  <body>
+    <nav class="scrap-nav">
+      <a href="{{ '/' | relative_url }}">🏠</a>
+      <a href="{{ '/journal' | relative_url }}">📒</a>
+      <a href="{{ '/recipes' | relative_url }}">🍰</a>
+      <a href="{{ '/gallery' | relative_url }}">📸</a>
+    </nav>
+    <main class="page recipe">
+      <h1>{{ page.title }}</h1>
+      <div class="content">{{ content }}</div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>On Film, Sort Of</title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+
+<nav class="scrap-nav">
+  <a href="{{ '/' | relative_url }}">🏠</a>
+  <a href="{{ '/journal' | relative_url }}">📓</a>
+  <a href="{{ '/recipes' | relative_url }}">🍰</a>
+</nav>
+
+<main class="page gallery">
+  <h1>🎞️ On Film, Sort Of 🎞️</h1>
+
+  <div class="polaroids">
+    {% for post in site.posts %}
+      {% assign img = post.cover_image %}
+      {% if img == nil or img == '' %}
+        {% capture tmp %}{{ post.content | split: '<img' | last }}{% endcapture %}
+        {% assign img = tmp | split: 'src="' | last | split: '"' | first %}
+      {% endif %}
+
+      {% if img and img != '' %}
+        <figure class="polaroid">
+          <a href="{{ post.url | relative_url }}">
+            <img src="{{ img | relative_url }}" alt="{{ post.title }}">
+          </a>
+        </figure>
+      {% endif %}
+    {% endfor %}
+  </div>
+</main>
+
+</body>
+</html>

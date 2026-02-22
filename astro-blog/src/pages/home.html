@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ site.title }}</title>
+    <link
+      rel="stylesheet"
+      href="{{ '/assets/css/style.css' | relative_url }}"
+    />
+  </head>
+  <body>
+    <!-- Background Stickers -->
+    <div>
+      <img
+        src="{{ '/assets/stickers/s1.jpg' | relative_url }}"
+        class="sticker s1"
+        alt=""
+      />
+      <img
+        src="{{ '/assets/stickers/s2.png' | relative_url }}"
+        class="sticker s2"
+        alt=""
+      />
+      <img
+        src="{{ '/assets/stickers/s3.png' | relative_url }}"
+        class="sticker s3"
+        alt=""
+      />
+      <a href="{{ '/video' | relative_url }}">
+        <img
+          src="{{ '/assets/stickers/s4.png' | relative_url }}"
+          class="sticker s4"
+          alt="Watch video"
+        />
+      </a>
+      <img
+        src="{{ '/assets/stickers/s5.png' | relative_url }}"
+        class="sticker s5"
+        alt=""
+      />
+      <img
+        src="{{ '/assets/stickers/s6.png' | relative_url }}"
+        class="sticker s6"
+        alt=""
+      />
+      <img
+        src="{{ '/assets/stickers/s7.png' | relative_url }}"
+        class="sticker s7"
+        alt=""
+      />
+      <img
+        src="{{ '/assets/stickers/s8.png' | relative_url }}"
+        class="sticker s8"
+        alt=""
+      />
+      <img
+        src="{{ '/assets/stickers/s9.png' | relative_url }}"
+        class="sticker s9"
+        alt=""
+      />
+      <img
+        src="{{ '/assets/stickers/s10.png' | relative_url }}"
+        class="sticker s10"
+        alt=""
+      />
+      <img
+        src="{{ '/assets/stickers/s11.png' | relative_url }}"
+        class="sticker s11"
+        alt=""
+      />
+      <img
+        src="{{ '/assets/stickers/s12.png' | relative_url }}"
+        class="sticker s12"
+        alt=""
+      />
+      <img
+        src="{{ '/assets/stickers/s13.png' | relative_url }}"
+        class="sticker s13"
+        alt=""
+      />
+      <img
+        src="{{ '/assets/stickers/s14.png' | relative_url }}"
+        class="sticker s14"
+        alt=""
+      />
+    </div>
+
+    <div class="home">
+      <div class="title-wrap">
+        <img
+          src="{{ '/assets/stickers/earth-spin.gif' | relative_url }}"
+          alt=""
+          class="pixel-globe"
+          aria-hidden="true"
+        />
+        <h1 class="site-title">
+          <div>INNA WORLD</div>
+          <div>OF MY OWN</div>
+        </h1>
+      </div>
+
+      <div class="board">
+        <a class="pin pin-journal" href="{{ '/journal' | relative_url }}"
+          >📒 journal</a
+        >
+        <a class="pin pin-recipes" href="{{ '/recipes' | relative_url }}"
+          >🍰 recipes</a
+        >
+        <a class="pin pin-gallery" href="{{ '/gallery' | relative_url }}"
+          >📸 gallery</a
+        >
+        <a class="pin pin-learnings" href="{{ '/learnings' | relative_url }}"
+          >🧠 learnings</a
+        >
+      </div>
+
+      <p class="whisper">Join me in exploring my mind...</p>
+    </div>
+
+    <!-- Clickable hit areas for stickers (transparent anchors) -->
+    <a
+      href="{{ '/video' | relative_url }}"
+      class="sticker-hit s4"
+      aria-label="Watch video"
+    ></a>
+    <a href="#" class="sticker-hit s1" aria-label="sticker 1"></a>
+    <a href="#" class="sticker-hit s2" aria-label="sticker 2"></a>
+    <a href="#" class="sticker-hit s3" aria-label="sticker 3"></a>
+    <a href="#" class="sticker-hit s4" aria-label="sticker 4"></a>
+    <a href="#" class="sticker-hit s5" aria-label="sticker 5"></a>
+    <a href="#" class="sticker-hit s6" aria-label="sticker 6"></a>
+    <a href="#" class="sticker-hit s7" aria-label="sticker 7"></a>
+    <a href="#" class="sticker-hit s8" aria-label="sticker 8"></a>
+    <a href="#" class="sticker-hit s9" aria-label="sticker 9"></a>
+    <a href="#" class="sticker-hit s10" aria-label="sticker 10"></a>
+    <a href="#" class="sticker-hit s11" aria-label="sticker 11"></a>
+    <a href="#" class="sticker-hit s12" aria-label="sticker 12"></a>
+    <a href="#" class="sticker-hit s13" aria-label="sticker 13"></a>
+    <a href="#" class="sticker-hit s14" aria-label="sticker 14"></a>
+
+    <audio
+      id="s10-audio"
+      src="{{ '/assets/audio/friendlikeu.mp3' | relative_url }}"
+      preload="auto"
+    ></audio>
+
+    <script>
+      // Add tap feedback for sticker hit areas
+      (function () {
+        const hits = document.querySelectorAll(".sticker-hit");
+        hits.forEach((hit) => {
+          hit.addEventListener("pointerdown", (e) => {
+            hit.classList.add("tap");
+          });
+          ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => {
+            hit.addEventListener(ev, () => {
+              hit.classList.remove("tap");
+            });
+          });
+          // remove class after short timeout to ensure visual feedback on quick taps
+          hit.addEventListener("click", () => {
+            setTimeout(() => hit.classList.remove("tap"), 200);
+          });
+        });
+      })();
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const hit = document.querySelector(".sticker-hit.s10");
+        const audio = document.getElementById("s10-audio");
+        if (!hit || !audio) return;
+
+        // ensure hit area is focusable
+        if (!hit.hasAttribute('tabindex')) hit.setAttribute('tabindex', '0');
+
+        let clickTimer = null;
+        const clickDelay = 300; // ms to distinguish single vs double click
+
+        const doPlay = () => {
+          audio.play().catch(() => {});
+          hit.classList.add("playing");
+        };
+        const doPause = () => {
+          audio.pause();
+          hit.classList.remove("playing");
+        };
+        const doRestart = () => {
+          audio.currentTime = 0;
+          audio.play().catch(() => {});
+          hit.classList.add("playing");
+        };
+
+        // Click handler: single click toggles play/pause, double-click restarts
+        hit.addEventListener("click", (e) => {
+          // if there's no pending timer, start one to handle single click
+          if (clickTimer === null) {
+            clickTimer = setTimeout(() => {
+              if (audio.paused) doPlay(); else doPause();
+              clickTimer = null;
+            }, clickDelay);
+          } else {
+            // second click within delay => double click action
+            clearTimeout(clickTimer);
+            clickTimer = null;
+            doRestart();
+          }
+        });
+
+        // Keyboard support: Enter/Space toggle, 'r' to restart
+        hit.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (audio.paused) doPlay(); else doPause();
+          } else if (e.key.toLowerCase() === 'r') {
+            e.preventDefault();
+            doRestart();
+          }
+        });
+
+        // keep visual state in sync
+        audio.addEventListener('play', () => hit.classList.add('playing'));
+        audio.addEventListener('pause', () => hit.classList.remove('playing'));
+        audio.addEventListener('ended', () => hit.classList.remove('playing'));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1116 @@
+/* Import local Hooey font */
+@font-face {
+  font-family: "Hooey";
+  src: url("/personal-blog/assets/fonts/hooey-demo.regular.otf")
+    format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================
+   BASE
+   ========================= */
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #2e2e2e;
+  background-color: #ffb7d5;
+  background-image:
+    radial-gradient(circle at 15% 25%, #ffffff 1.5px, transparent 1.5px),
+    radial-gradient(circle at 75% 15%, #ffffff 1px, transparent 1px),
+    radial-gradient(circle at 45% 65%, #ffffff 2px, transparent 2px),
+    radial-gradient(circle at 85% 45%, #ffffff 1.5px, transparent 1.5px),
+    radial-gradient(circle at 25% 85%, #ffffff 1px, transparent 1px),
+    radial-gradient(circle at 60% 35%, #ffffff 1.5px, transparent 1.5px),
+    radial-gradient(circle at 90% 80%, #ffffff 1px, transparent 1px),
+    radial-gradient(circle at 35% 50%, #ffffff 2px, transparent 2px),
+    radial-gradient(circle at 10% 60%, #ffffff 1px, transparent 1px),
+    radial-gradient(circle at 55% 90%, #ffffff 1.5px, transparent 1.5px);
+  background-size:
+    200px 200px,
+    250px 250px,
+    180px 180px,
+    220px 220px,
+    190px 190px,
+    240px 240px,
+    210px 210px,
+    230px 230px,
+    170px 170px,
+    260px 260px;
+  background-position:
+    0 0,
+    30px 50px,
+    60px 20px,
+    90px 70px,
+    20px 100px,
+    110px 30px,
+    50px 80px,
+    80px 10px,
+    10px 40px,
+    70px 60px;
+  position: relative;
+}
+
+/* Paper/Crayon Texture Overlay for Entire Page */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+  background-image:
+    /* Cross-hatch pattern for hand-drawn feel */
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.04) 2px,
+      rgba(255, 255, 255, 0.04) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    ),
+    /* Paper grain texture */
+    repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 1px,
+        rgba(0, 0, 0, 0.01) 1px,
+        rgba(0, 0, 0, 0.01) 2px
+      );
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+
+/* =========================
+   STICKER WALL (BACKGROUND)
+   ========================= */
+
+.sticker-wall {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  min-height: 100vh;
+}
+
+.sticker {
+  position: absolute;
+  width: 180px;
+  opacity: 0.95;
+  filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, 0.2));
+  animation: subtle-jiggle 3s ease-in-out infinite;
+}
+
+/* Make any link wrapping a sticker clickable and hoverable */
+a > .sticker {
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+a:hover > .sticker {
+  transform: scale(1.08);
+  filter: drop-shadow(6px 8px 0 rgba(0, 0, 0, 0.3));
+}
+
+/* Stagger the animations for different stickers */
+.sticker:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.sticker:nth-child(3) {
+  animation-delay: 0.6s;
+}
+.sticker:nth-child(4) {
+  animation-delay: 0.9s;
+}
+.sticker:nth-child(5) {
+  animation-delay: 1.2s;
+}
+.sticker:nth-child(6) {
+  animation-delay: 1.5s;
+}
+.sticker:nth-child(7) {
+  animation-delay: 1.8s;
+}
+.sticker:nth-child(8) {
+  animation-delay: 2.1s;
+}
+.sticker:nth-child(9) {
+  animation-delay: 2.4s;
+}
+.sticker:nth-child(10) {
+  animation-delay: 2.7s;
+}
+
+/* Subtle iPhone-like jiggle animation */
+@keyframes subtle-jiggle {
+  0%,
+  100% {
+    transform: rotate(var(--base-rotation, 0deg));
+  }
+  25% {
+    transform: rotate(calc(var(--base-rotation, 0deg) + 0.3deg))
+      translateY(-0.5px);
+  }
+  75% {
+    transform: rotate(calc(var(--base-rotation, 0deg) - 0.3deg))
+      translateY(0.5px);
+  }
+}
+
+/* Stickers in checkerboard pattern - avoiding text/board */
+/* Left side - original positions */
+.sticker.s1 {
+  top: 8%;
+  left: 5%;
+  --base-rotation: -10deg;
+  transform: rotate(-10deg);
+}
+
+.sticker.s2 {
+  top: 22%;
+  left: 15%;
+  --base-rotation: 8deg;
+  transform: rotate(8deg);
+}
+
+.sticker.s3 {
+  top: 40%;
+  left: 3%;
+  --base-rotation: -12deg;
+  transform: rotate(-12deg);
+}
+
+.sticker.s4 {
+  top: 70%;
+  left: 8%;
+  --base-rotation: 6deg;
+  transform: rotate(6deg);
+}
+
+.sticker.s5 {
+  top: 0%;
+  left: 25%;
+  --base-rotation: -14deg;
+  transform: rotate(-14deg);
+}
+
+/* Right side - mirrored from left */
+.sticker.s6 {
+  top: 8%;
+  right: 0%;
+  --base-rotation: 10deg;
+  transform: rotate(10deg);
+}
+
+.sticker.s7 {
+  top: 0%;
+  right: 15%;
+  --base-rotation: -8deg;
+  transform: rotate(-8deg);
+}
+
+.sticker.s8 {
+  top: 35%;
+  right: 5%;
+  --base-rotation: 12deg;
+  transform: rotate(12deg);
+}
+
+.sticker.s9 {
+  top: 70%;
+  right: 4%;
+  --base-rotation: -6deg;
+  transform: rotate(-6deg);
+}
+
+.sticker.s10 {
+  top: 0%;
+  left: 50%;
+  --base-rotation: 4deg;
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.sticker.s11 {
+  top: 85%;
+  right: 20%;
+  --base-rotation: 14deg;
+  transform: rotate(14deg);
+}
+
+/* Center stickers */
+.sticker.s12 {
+  width: 125px;
+  top: 55%;
+  left: 30%;
+  --base-rotation: -9deg;
+  transform: translateX(-50%) rotate(-9deg);
+}
+
+.sticker.s13 {
+  top: 85%;
+  left: 20%;
+  --base-rotation: 10deg;
+  transform: translateX(-50%) rotate(10deg);
+}
+
+.sticker.s14 {
+  top: 60%;
+  left: 70%;
+  --base-rotation: -7deg;
+  transform: translateX(-50%) rotate(-7deg);
+}
+
+/* =========================
+   PAGE SHELL
+   ========================= */
+
+.page {
+  margin: 40px 120px;
+  background: #fffdf7;
+  padding: 15px 40px;
+  border: 3px solid #222;
+  box-shadow:
+    20px 20px 0 #ff8ccf,
+    16px 16px 0 rgba(0, 0, 0, 0.1);
+  transform: rotate(-0.6deg);
+  position: relative;
+  z-index: 3;
+}
+
+.page > * {
+  transform: rotate(0.6deg);
+}
+
+/* =========================
+   METADATA + TITLES
+   ========================= */
+
+.meta {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #ff4fa1;
+  margin-bottom: 24px;
+  font-family: "Handwritten", cursive;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 2.2rem;
+  margin-bottom: 32px;
+  font-family: "Pixel", sans-serif;
+}
+
+/* =========================
+   CONTENT
+   ========================= */
+
+.content p {
+  line-height: 1.7;
+  margin-bottom: 1.4em;
+}
+
+/* =========================
+   CONTENT IMAGES
+   ========================= */
+
+.content img {
+  max-width: 65%;
+  display: block;
+  margin: 40px auto;
+  background: white;
+  padding: 10px;
+  border: 2px solid #222;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.2);
+  transform: rotate(-2deg);
+}
+
+.content img:nth-of-type(even) {
+  transform: rotate(2deg);
+}
+
+/* =========================
+   HOME PAGE
+   ========================= */
+
+.home {
+  min-height: 100vh;
+  text-align: center;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 100px 40px 40px;
+}
+
+/* BIG FAT TITLE */
+
+.site-title {
+  text-align: center;
+  font-family: "Hooey", "Comic Neue", "Pixel", sans-serif;
+  font-size: clamp(8rem, 16vw, 14rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+  text-shadow:
+    0.4rem 0.1rem 0.2rem #ff4fa1,
+    -1px -1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+
+  /* Crayon texture effect */
+  background-image: 
+    /* Noise/grain texture */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 2px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      rgba(0, 0, 0, 0.08) 1px,
+      transparent 2px
+    ),
+    /* Random dots for crayon grain */
+    radial-gradient(
+        circle at 20% 30%,
+        rgba(255, 255, 255, 0.3) 0.5px,
+        transparent 0.5px
+      ),
+    radial-gradient(
+      circle at 60% 70%,
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 35% 55%,
+      rgba(255, 255, 255, 0.25) 0.5px,
+      transparent 0.5px
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(0, 0, 0, 0.1) 0.5px,
+      transparent 0.5px
+    ),
+    radial-gradient(
+      circle at 15% 80%,
+      rgba(255, 255, 255, 0.2) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 90% 60%,
+      rgba(0, 0, 0, 0.12) 0.5px,
+      transparent 0.5px
+    ),
+    radial-gradient(
+      circle at 45% 15%,
+      rgba(255, 255, 255, 0.28) 0.5px,
+      transparent 0.5px
+    ),
+    radial-gradient(
+      circle at 70% 85%,
+      rgba(0, 0, 0, 0.08) 1px,
+      transparent 1px
+    );
+  background-size:
+    3px 3px,
+    2px 2px,
+    50px 50px,
+    80px 80px,
+    60px 60px,
+    70px 70px,
+    90px 90px,
+    55px 55px,
+    75px 75px,
+    65px 65px;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* Fallback white color with texture overlay */
+  background-color: #ffffff;
+}
+/* =========================
+   PIXEL GLOBE
+   ========================= */
+
+.title-wrap {
+  width: 100%;
+  text-align: center;
+  margin: 11px;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 60px;
+}
+
+/* the globe itself */
+.pixel-globe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 500px;
+  height: 500px;
+  transform: translate(-50%, -50%) rotate(-23.5deg);
+  z-index: -1;
+  opacity: 0.55;
+  pointer-events: none;
+  filter: contrast(1.1) saturate(1.2)
+    drop-shadow(6px 6px 0 rgba(77, 165, 243, 0.25));
+}
+
+.board {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+/* =========================
+   HOME PINS
+   ========================= */
+
+.pin {
+  position: static;
+  background: #ffffff;
+  padding: 18px 32px;
+  border: 3px solid #222;
+  box-shadow:
+    8px 8px 0 rgba(0, 0, 0, 0.25),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+  color: #222;
+  font-family: "Handwritten", cursive;
+  font-size: 1.4rem;
+  transform: rotate(-4deg);
+  transition: transform 0.15s ease;
+}
+
+/* BIG PUSH PIN */
+.pin::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: #ff4fa1;
+  border-radius: 50%;
+  border: 2px solid #222;
+  transform: translateX(-50%);
+}
+
+.pin:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.pin:nth-child(1) {
+  transform: rotate(-4deg);
+}
+
+.pin:nth-child(2) {
+  transform: rotate(2deg);
+}
+
+.pin:nth-child(3) {
+  transform: rotate(-3deg);
+}
+
+.pin:nth-child(4) {
+  transform: rotate(5deg);
+}
+
+.whisper {
+  text-align: center;
+  font-family: "Handwritten", cursive;
+  margin-top: 20px;
+  color: #ff4fa1;
+  flex-shrink: 0;
+}
+
+/* =========================
+   LAYOUT VARIANTS
+   ========================= */
+
+.page.journal {
+  background: repeating-linear-gradient(#fffdf8, #fffdf8 28px, #ffd6e8 29px);
+}
+
+.page.recipe {
+  background: #fff6cc;
+  border: 3px dashed #222;
+}
+
+.page.gallery {
+  background: #f7f4ff;
+}
+
+/* =========================
+   GALLERY
+   ========================= */
+
+.polaroids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.polaroids img {
+  width: 220px;
+  background: white;
+  padding: 12px 12px 28px;
+  border: 2px solid #222;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.25);
+  transform: rotate(-3deg);
+}
+
+.polaroids img:nth-child(even) {
+  transform: rotate(3deg);
+}
+
+.polaroids img:hover {
+  transform: scale(1.05) rotate(0deg);
+}
+
+/* =========================
+   SCRAP NAV
+   ========================= */
+
+.scrap-nav {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10;
+}
+
+.scrap-nav a {
+  background: #ffffff;
+  padding: 12px 14px;
+  border: 2px solid #222;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+  font-size: 2.2rem;
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 768px) {
+  .pixel-globe {
+    width: 180px;
+    height: 180px;
+    opacity: 0.55;
+  }
+
+  .title-wrap {
+    margin-bottom: 40px;
+  }
+
+  /* Mini stickers for mobile - 14 total */
+  .sticker {
+    display: block;
+    width: 60px;
+    opacity: 0.85;
+  }
+
+  /* Top 4 stickers - spaced out between 2-5% */
+  .sticker.s1 {
+    top: 2%;
+    left: 5%;
+  }
+
+  .sticker.s2 {
+    top: 0%;
+    left: 30%;
+  }
+
+  .sticker.s3 {
+    top: 0%;
+    left: 55%;
+  }
+
+  .sticker.s4 {
+    top: 0%;
+    left: 84%;
+  }
+
+  .sticker.s5 {
+    top: 8%;
+    left: 78%;
+  }
+
+  .sticker.s6 {
+    top: 27%;
+    left: 2%;
+  }
+
+  .sticker.s7 {
+    top: 17%;
+    left: 2%;
+  }
+
+  .sticker.s8 {
+    top: 17%;
+    right: 2%;
+  }
+
+  .sticker.s9 {
+    top: 28%;
+    right: 25%;
+  }
+  .sticker.s10 {
+    top: 32%;
+    left: 47%;
+    width: 90px;
+  }
+
+  .sticker.s11 {
+    top: 28%;
+    right: 3%;
+  }
+
+  /* Under title but above board - 4 stickers spread out */
+  .sticker.s12 {
+    width: 50px;
+    top: 32%;
+    left: 20%;
+  }
+
+  .sticker.s13 {
+    top: 8%;
+    left: 12%;
+  }
+
+  .sticker.s14 {
+    top: 29%;
+    left: 34%;
+  }
+
+  .page {
+    margin: 115px 16px 40px;
+    padding: 40px 24px;
+    transform: none;
+  }
+
+  .page > * {
+    transform: none;
+  }
+
+  .home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 20px 30px;
+  }
+
+  .site-title {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    margin-top: 60px;
+    text-shadow:
+      0.2rem 0.1rem 0.1rem #ff4fa1,
+      -1px -1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .board {
+    position: static;
+    height: auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    flex-grow: 1;
+    justify-content: center;
+  }
+
+  .pin {
+    position: static !important;
+    width: 90%;
+    max-width: 340px;
+    margin: 0;
+    box-sizing: border-box;
+    top: auto !important;
+    left: auto !important;
+  }
+
+  .pin:nth-child(1) {
+    transform: rotate(-2deg);
+  }
+
+  .pin:nth-child(2) {
+    transform: rotate(1deg);
+  }
+
+  .pin:nth-child(3) {
+    transform: rotate(-1deg);
+  }
+
+  .pin:nth-child(4) {
+    transform: rotate(2deg);
+  }
+
+  .whisper {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .scrap-nav {
+    flex-direction: row;
+    gap: 12px;
+    left: 50%;
+    top: 16px;
+    transform: translateX(-50%);
+  }
+
+  .scrap-nav a {
+    width: auto;
+    padding: 10px 12px;
+  }
+
+  /* Clickable transparent hit areas for stickers (separate from visuals)
+     These sit above the .page so they can be clicked but won't visually
+     interfere with the sticker-wall which remains decorative.
+  */
+  .sticker-hit {
+    position: absolute;
+    display: block;
+    width: 60px;
+    aspect-ratio: 1 / 1;
+    background: transparent;
+    border: 0;
+    z-index: 4; /* above .page (z-index:3) */
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  /* subtle scale on press and a light overlay ripple */
+  .sticker-hit:active {
+    transform: scale(0.96);
+  }
+
+  .sticker-hit::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    opacity: 0;
+    transform: scale(0.8);
+    transition:
+      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 220ms ease;
+    pointer-events: none;
+  }
+
+  /* class applied by JS on pointerdown for a brief ripple */
+  .sticker-hit.tap::after,
+  .sticker-hit.tap {
+    transform: scale(1.02);
+  }
+
+  /* keyboard focus outline for accessibility */
+  .sticker-hit:focus {
+    outline-offset: 4px;
+  }
+
+  /* Desktop positions match the sticker visuals */
+  .sticker-hit.s1 {
+    top: 8%;
+    left: 5%;
+  }
+  .sticker-hit.s2 {
+    top: 22%;
+    left: 15%;
+  }
+  .sticker-hit.s3 {
+    top: 40%;
+    left: 3%;
+  }
+  .sticker-hit.s4 {
+    top: 70%;
+    left: 8%;
+  }
+  .sticker-hit.s5 {
+    top: 0%;
+    left: 25%;
+  }
+  .sticker-hit.s6 {
+    top: 8%;
+    right: 0%;
+  }
+  .sticker-hit.s7 {
+    top: 0%;
+    right: 15%;
+  }
+  .sticker-hit.s8 {
+    top: 35%;
+    right: 5%;
+  }
+  .sticker-hit.s9 {
+    top: 70%;
+    right: 4%;
+  }
+  .sticker-hit.s10 {
+    top: 0%;
+    left: 50%;
+  }
+  .sticker-hit.s11 {
+    top: 85%;
+    right: 20%;
+  }
+  .sticker-hit.s12 {
+    top: 55%;
+    left: 30%;
+    width: 125px;
+  }
+  .sticker-hit.s13 {
+    top: 85%;
+    left: 20%;
+  }
+  .sticker-hit.s14 {
+    top: 60%;
+    left: 70%;
+  }
+
+  /* Make hit areas slightly larger on hover for desktop/tap feedback */
+  .sticker-hit:hover {
+    transform: scale(1.06);
+  }
+
+  /* MOBILE: match the mobile sticker layout so hit areas don't overlap the board */
+  @media (max-width: 768px) {
+    .sticker-hit {
+      width: 60px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .sticker-hit.s1 {
+      top: 2%;
+      left: 5%;
+    }
+    .sticker-hit.s2 {
+      top: 0%;
+      left: 30%;
+    }
+    .sticker-hit.s3 {
+      top: 0%;
+      left: 55%;
+    }
+    .sticker-hit.s4 {
+      top: 0%;
+      left: 84%;
+    }
+
+    .sticker-hit.s5 {
+      top: 8%;
+      left: 78%;
+    }
+    .sticker-hit.s6 {
+      top: 27%;
+      left: 2%;
+    }
+    .sticker-hit.s7 {
+      top: 17%;
+      left: 2%;
+    }
+
+    .sticker-hit.s8 {
+      top: 17%;
+      right: 2%;
+    }
+    .sticker-hit.s9 {
+      top: 28%;
+      right: 25%;
+    }
+    .sticker-hit.s10 {
+      top: 32%;
+      left: 47%;
+      width: 90px;
+    }
+    .sticker-hit.s11 {
+      top: 28%;
+      right: 3%;
+    }
+
+    .sticker-hit.s12 {
+      top: 32%;
+      left: 20%;
+      width: 50px;
+    }
+    .sticker-hit.s13 {
+      top: 8%;
+      left: 12%;
+    }
+    .sticker-hit.s14 {
+      top: 29%;
+      left: 34%;
+    }
+  }
+}
+
+/* Blog post elements */
+.pull-quote {
+  font-family: "Handwritten", cursive;
+  font-size: 1.2rem;
+  background: #fffbe8;
+  border: 2px dashed #222;
+  padding: 16px 20px;
+  margin: 40px auto;
+  max-width: 70%;
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+}
+.scrap-block {
+  border: 2px solid #222;
+  padding: 24px;
+  margin: 48px 0;
+  background: #ffffff;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.15);
+  transform: rotate(0.8deg);
+}
+
+.scrap-block.alt {
+  transform: rotate(-0.8deg);
+  background: #fff0f7;
+}
+.fig {
+  text-align: center;
+  font-family: "Handwritten", cursive;
+  font-size: 0.85rem;
+  color: #ff4fa1;
+}
+.page.diary {
+  background: repeating-linear-gradient(#fffdf8, #fffdf8 28px, #ffd6e8 29px);
+}
+
+.page.zine {
+  background: #fff;
+  border-style: dashed;
+}
+
+.page.newspaper {
+  background: #fdfdfd;
+  font-family: "Times New Roman", serif;
+}
+
+.content > *:nth-child(odd) {
+  transform: rotate(0.2deg);
+}
+
+.content > *:nth-child(even) {
+  transform: rotate(-0.2deg);
+}
+.no-tilt {
+  transform: none !important;
+}
+
+/* Journal CSS */
+
+.journal-title {
+  font-family: "Kirgina", serif;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #333;
+  margin: 2rem 0;
+}
+.frontpage {
+  height: 100vh;
+  margin: 40px 120px;
+  padding: 15px 40px;
+  transform: rotate(-0.6deg);
+  position: relative;
+  z-index: 3;
+}
+
+.notebook-bg {
+  background-image: url("../images/notebook.png");
+  background-repeat: no-repeat;
+  background-position: center top; /* tweak X/Y to line up paper artwork */
+  background-size: cover; /* make background height fill the element */
+  min-height: 100vh; /* at least full viewport */
+  overflow: visible;
+}
+/* bonus clicks */
+.tv-frame {
+  position: relative; /* required for absolute children and pseudo-element */
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 3;
+  padding: 0; /* remove padding so overlay aligns exactly */
+  box-sizing: border-box;
+}
+
+/* Put the TV artwork in a pseudo-element above the iframe so the video appears "inside" the screen */
+.tv-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/tv.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  z-index: 3; /* sits above the video */
+  pointer-events: none; /* clicks pass through to the iframe */
+}
+
+/* Position the video underneath the TV overlay and inset it to fit the screen area */
+.tv-frame video {
+  background-color: black;
+  position: absolute;
+  z-index: 2; /* below the ::after overlay */
+  border: none;
+  top: 5%; /* tweak these values to align with the transparent screen of tv.png */
+  left: 15%;
+  width: 70%;
+  height: 70%;
+  display: block;
+  border-radius: 6px;
+}
+
+button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}

@@ -1,0 +1,23 @@
+---
+// Astro layout for "piece" pages
+const { title, section, vibe } = Astro.props;
+---
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <link rel="stylesheet" href="/src/styles/global.css" />
+</head>
+<nav class="scrap-nav">
+  <a href="/">🏠</a>
+  <a href="/journal">📒</a>
+  <a href="/recipes">🍰</a>
+  <a href="/gallery">📸</a>
+</nav>
+<main class="page">
+  <div class="meta">{section} · {vibe}</div>
+  <h1>{title}</h1>
+  <div class="content">
+    <slot />
+  </div>
+</main>

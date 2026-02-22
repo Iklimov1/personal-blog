@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+const posts = await getCollection('blog');
+const journalPosts = posts.filter(post => post.data.section === 'journal');
+---
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal</title>
+  <link rel="stylesheet" href="/src/styles/global.css" />
+</head>
+<nav class="scrap-nav">
+  <a href="/">🏠</a>
+  <a href="/journal">📒</a>
+  <a href="/recipes">🍰</a>
+  <a href="/gallery">📸</a>
+</nav>
+<main class="frontpage journal-title notebook-bg">
+  <h1>Journal</h1>
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ul class="toc-list">
+      {posts.map(post => {
+        const href = post.slug ? `/blog/${post.slug}/` : '#';
+        const date = post.data.date ? new Date(post.data.date).toLocaleDateString('en-US', { month: 'short', day: '2-digit' }) : '';
+        return (
+          <li>
+            <a href={href}>
+              {date} — {post.data.title}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</main>
