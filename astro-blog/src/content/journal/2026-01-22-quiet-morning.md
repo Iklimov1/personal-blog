@@ -1,9 +1,9 @@
 ---
-title: "Small Day"
-description: "A journal entry about embracing a small, unhurried day."
-pubDate: 2026-01-23
-section: "journal"
-# updatedDate: 2026-01-23 # (optional, uncomment and update if needed)
+title: "Quiet Morning"
+description: "A reflection on a peaceful, unhurried morning."
+pubDate: 2026-01-22
+tags: ["journal"]
+# updatedDate: 2026-01-22 # (optional, uncomment and update if needed)
 # heroImage: # (optional, update path if you have an image)
 ---
 

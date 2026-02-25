@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+const recipes = await getCollection("recipes");
+---
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipes</title>
+  <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/journal.css" />
+</head>
+<nav class="scrap-nav">
+  <a href="/">🏠</a>
+  <a href="/journal">📒</a>
+  <a href="/recipes">🍰</a>
+  <a href="/gallery">📸</a>
+</nav>
+<main class="frontpage journal-title notebook-bg">
+  <h1>Recipes</h1>
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ul class="toc-list">
+      {
+        recipes.map((post) => {
+          const date = new Date(post.data.pubDate).toLocaleDateString("en-US", {
+            month: "short",
+            day: "2-digit",
+          });
+          return (
+            <li>
+              <a href={`/recipes/${post.id}`}>
+                {date} - {post.data.title}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+</main>

@@ -304,6 +304,12 @@ a:hover > .sticker {
   color: #ff4fa1;
   margin-bottom: 24px;
   font-family: "Handwritten", cursive;
+  display: flex;
+}
+.meta > .tag:not(:last-child)::after {
+  content: "•";
+  margin: 0 8px;
+  color: #ff4fa1;
 }
 
 h1 {
